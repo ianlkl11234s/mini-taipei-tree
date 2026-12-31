@@ -1,47 +1,73 @@
-# 台北行道樹探索
+# Taipei Street Trees
 
-比對台北市公園處 2022-10、2024-11、2026-03、2026-07 四個時點的行道樹清冊，以互動地圖與統計圖表呈現每棵樹的在冊狀態變化。
+**Every street tree on Taipei's official list, and how that list has changed.**
 
-**線上版**：https://mini-tree.itsmigu.com
+See about 91,000 trees one by one. Compare four versions of the city's list, from October 2022 to July 2026, to find which trees were added and which are no longer listed.
+It runs in your browser. It is free, and you don't need to sign up.
 
-## 功能
+### [▶ Open the map](https://mini-tree.itsmigu.com/)
 
-- **逐棵地圖**：10 萬+ 棵行道樹以三色點位呈現（維持 / 離冊 / 新入冊），支援時段、狀態、樹種、胸徑、行政區篩選
-- **多視圖切換**：點位 / 熱力圖 / 禁航區疊圖
-- **統計分析**：各樹種離冊率排行、淨變化、尺寸分析、行政區比較，支援圖表與可排序表格切換
-- **H3 空間分析**：六邊形網格聚合離冊率，含透明度調整與方法論說明
-- **完整樹種列表**：303 種樹種瀏覽與搜尋
-- **亮暗主題**、RWD 手機適配
+The site is in Chinese.
 
-## 技術棧
+**English** · [繁體中文](README.zh-TW.md) · [Report a problem](https://github.com/ianlkl11234s/mini-taipei-tree/issues)
 
-- **前端**：Vite + React 18 + TypeScript
-- **地圖**：mapbox-gl 3.25.0 + mapbox-pmtiles（PMTiles 向量圖磚）
-- **圖表**：手刻 SVG
-- **部署**：Docker (nginx) → Zeabur
+[![The home page, showing 91,369 trees on the July 2026 list](docs/images/home.jpg)](https://mini-tree.itsmigu.com/)
 
-## 快速啟動
+## What you can do
 
-```bash
-pnpm install
-cp .env.example .env   # 填入 VITE_MAPBOX_TOKEN
-pnpm dev
-```
+- **Find a tree**: zoom in and select a dot to see its species, trunk size and status.
+- **Filter**: by period, status, species, trunk size or district.
+- **Compare**: see which species and districts gained or lost the most.
+- **See patterns**: switch to a heat map, or group trees into hexagons.
+- **Browse species**: search a list of about 300.
 
-## 資料來源
+## Before you use the data
 
-| 來源 | 說明 |
-|------|------|
-| 台北市公園處行道樹清冊 | [data.taipei](https://data.taipei/dataset?qs=%E8%A1%8C%E9%81%93%E6%A8%B9)（2024-11、2026-03、2026-07 官方版本；2026-03 為 2026-07-12 匯出檔之內容時點） |
-| Wayback Machine | 2022-10 清冊歷史存檔 |
-| 民航局無人機禁航區 | 遙控無人機管理資訊系統（2026-06-30） |
+- **"No longer listed" does not mean "cut down".** A tree can also leave the list because it died, was moved or got a new number.
+- **The list covers only trees managed by the city's parks office.** Trees on private land, schools and mountains are not included.
+- **The periods are not equal.** Two years separate the first two lists, and four months separate the last two. Don't compare the totals directly.
 
-## 注意事項
+## Where the data comes from
 
-- `mapbox-gl` 鎖定 3.25.0（3.26 與 mapbox-pmtiles 1.0.56 不相容）
-- `mapbox-pmtiles` 必須 import `mapbox-pmtiles/dist/mapbox-pmtiles.js`
-- 「消失」指從清冊上不再出現，不等於被移除
+| Data | Source |
+|---|---|
+| Tree lists for 2024 and 2026 | Taipei City Parks and Street Lights Office, through [data.taipei](https://data.taipei/) |
+| Tree list for 2022 | The same list, saved by the Wayback Machine |
+| Drone no-fly areas | Civil Aviation Administration |
 
-## 授權
+## How it works
 
-資料依「政府資料開放授權條款」釋出。程式碼 MIT。
+- **Four lists become one record per tree.** Each dot carries its status in every period, so changing the period only changes a filter. Nothing is downloaded again. See [`filterExpression.ts`](src/filters/filterExpression.ts).
+- **Changed numbers are treated with care.** Sometimes a tree seems to vanish while a new one appears because it got a new number. We mark these cases as uncertain and draw them fainter. See the [data notes](docs/DATA_CONTRACT.md) (in Chinese).
+- **Units didn't match.** The 2022 list gives trunk size in meters and later lists use centimeters. We convert them before comparing.
+- **The map loads only what you see.** All the trees sit in one file, and the browser asks for small pieces of it. Our host can't send part of a file, so a [small program](worker/index.ts) cuts out each piece.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 or later, [pnpm](https://pnpm.io), and a [Mapbox access token](https://account.mapbox.com/access-tokens/). The tree data is in this repository.
+
+1. Download the code and install packages.
+
+   ```bash
+   git clone --depth 1 https://github.com/ianlkl11234s/mini-taipei-tree.git
+   cd mini-taipei-tree
+   pnpm install
+   cp .env.example .env
+   ```
+
+2. Open `.env` and put your Mapbox token in `VITE_MAPBOX_TOKEN`.
+3. Start the site, then open the address it prints.
+
+   ```bash
+   pnpm dev
+   ```
+
+Built with React, TypeScript, Vite and Mapbox GL JS. For data formats and known issues, see the [technical guide](docs/TECHNICAL.md) (in Chinese).
+
+## License
+
+The code uses the [MIT License](LICENSE). The license doesn't cover the tree data, which follows Taiwan's Open Government Data License.
+
+---
+
+A personal project by Migu. Say hello on [Threads](https://www.threads.com/@ianlkl1314).

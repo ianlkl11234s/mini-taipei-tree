@@ -35,6 +35,13 @@ The site is in Chinese.
 | Tree list for 2022 | The same list, saved by the Wayback Machine |
 | Drone no-fly areas | Civil Aviation Administration |
 
+## How it works
+
+- **Four lists become one record per tree.** Each dot carries its status in every period, so changing the period only changes a filter. Nothing is downloaded again. See [`filterExpression.ts`](src/filters/filterExpression.ts).
+- **Changed numbers are treated with care.** Sometimes a tree seems to vanish while a new one appears because it got a new number. We mark these cases as uncertain and draw them fainter. See the [data notes](docs/DATA_CONTRACT.md) (in Chinese).
+- **Units didn't match.** The 2022 list gives trunk size in meters and later lists use centimeters. We convert them before comparing.
+- **The map loads only what you see.** All the trees sit in one file, and the browser asks for small pieces of it. Our host can't send part of a file, so a [small program](worker/index.ts) cuts out each piece.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or later, [pnpm](https://pnpm.io), and a [Mapbox access token](https://account.mapbox.com/access-tokens/). The tree data is in this repository.

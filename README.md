@@ -66,7 +66,7 @@ Built with React, TypeScript, Vite and Mapbox GL JS. For data formats and known 
 
 ## License
 
-This repository doesn't have a license file yet. You can read the code, but please [ask first](https://github.com/ianlkl11234s/mini-taipei-tree/issues) if you want to reuse it. The tree data follows Taiwan's Open Government Data License.
+The code uses the [MIT License](LICENSE). The license doesn't cover the tree data, which follows Taiwan's Open Government Data License.
 
 ---
 
